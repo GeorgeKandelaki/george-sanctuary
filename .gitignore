@@ -1,7 +1,13 @@
 # Byte-compiled / optimized / DLL files
+registry
+registry.json
 __pycache__/
 *.py[codz]
 *$py.class
+static
+.prettierrc
+constants.py
+.vscode
 
 # C extensions
 *.so

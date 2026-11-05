@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>George's Sanctuary</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <script defer src="/static/js/index.js"></script>
+  </head>
+  <body>
+    {% include "_header.html" %}
+    <main class="main">
+      {% if not back_button %}
+      <button onclick="history.back()" class="button__back">Back</button>
+      {%endif%} {% block content %} {% endblock %}
+    </main>
+    {% include "_footer.html" %}
+  </body>
+</html>

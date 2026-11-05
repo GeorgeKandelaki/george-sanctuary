@@ -1,0 +1,22 @@
+{% extends "base.html" %} {% block content %}
+<div class="overview">
+  <h1>Main directories</h1>
+
+  <div class="overview__container">
+    {% for entry in entries %}
+    <div class="dir-item">
+      <div class="dir-img-container">
+        <img class="dir__img" src="{{entry.image_path}}" />
+      </div>
+
+      <div class="dir-content">
+        <h1 class="dir-heading">{{entry.name}}</h1>
+        <a class="dir__link" href="/view/{{entry._id}}"
+          >Visit Directory &rarr;
+        </a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

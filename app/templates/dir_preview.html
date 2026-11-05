@@ -1,0 +1,105 @@
+{% extends "base.html" %} {% block content %}
+<div class="dir">
+  <div class="dir-entry__header">
+    <h1 class="dir__heading">Directory Name: {{ dir_obj.name }}</h1>
+    <h2 class="dir-path">Directory ID: {{dir_obj._id}}</h2>
+  </div>
+
+  <div class="dir-entries">
+    {% if dir_obj.entries|length %} {% for entry in dir_obj.entries %}
+    <div class="dir-entry">
+      {% if entry.type == "dir" %}
+      <div class="dir-entry__img">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          x="0px"
+          y="0px"
+          width="3rem"
+          height="3rem"
+          viewBox="0,0,256,256"
+        >
+          <g
+            fill="#ffffff"
+            fill-rule="nonzero"
+            stroke="none"
+            stroke-width="1"
+            stroke-linecap="butt"
+            stroke-linejoin="miter"
+            stroke-miterlimit="10"
+            stroke-dasharray=""
+            stroke-dashoffset="0"
+            font-family="none"
+            font-weight="none"
+            font-size="none"
+            text-anchor="none"
+            style="mix-blend-mode: normal"
+          >
+            <g transform="scale(5.12,5.12)">
+              <path
+                d="M5,4c-1.654,0 -3,1.346 -3,3v6h1h44h1v-2c0,-1.654 -1.346,-3 -3,-3l-26.95508,0.00586c-0.279,-0.101 -0.85602,-1.01967 -1.16602,-1.51367c-0.767,-1.224 -1.56191,-2.49219 -2.87891,-2.49219zM3,15c-0.552,0 -1,0.448 -1,1v27c0,1.657 1.343,3 3,3h40c1.657,0 3,-1.343 3,-3v-27c0,-0.552 -0.448,-1 -1,-1z"
+              ></path>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="dir-entry__content">
+        <p class="dir-entry__name">
+          <a class="dir-entry__link" href="/view/{{entry._id}}">
+            {{entry.name}}
+          </a>
+        </p>
+      </div>
+
+      {% else %}
+
+      <div class="dir-entry__img">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          x="0px"
+          y="0px"
+          width="3rem"
+          height="3rem"
+          viewBox="0,0,256,256"
+        >
+          <g
+            fill="#ffffff"
+            fill-rule="nonzero"
+            stroke="none"
+            stroke-width="1"
+            stroke-linecap="butt"
+            stroke-linejoin="miter"
+            stroke-miterlimit="10"
+            stroke-dasharray=""
+            stroke-dashoffset="0"
+            font-family="none"
+            font-weight="none"
+            font-size="none"
+            text-anchor="none"
+            style="mix-blend-mode: normal"
+          >
+            <g transform="scale(5.12,5.12)">
+              <path
+                d="M30.39844,2h-23.39844v46h36v-33.39844zM30,15v-10.60156l10.60156,10.60156z"
+              ></path>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="dir-entry__content">
+        <p class="dir-entry__name">
+          <a class="dir-entry__link" href="/view/{{entry._id}}">
+            {{entry.name}}
+          </a>
+        </p>
+      </div>
+
+      {% endif %}
+    </div>
+    {% endfor %} {% else %}
+    <h1>Unfortunately this directory is empty :(</h1>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

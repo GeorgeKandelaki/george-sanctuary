@@ -1,0 +1,25 @@
+{% extends "base.html" %} {% block content %}
+<div class="file-preview">
+  <div class="dir-entry__header">
+    <h1 class="dir__heading">Directory Name: {{ entry.name }}</h1>
+    <h2 class="dir-path">Directory ID: {{entry._id}}</h2>
+  </div>
+
+  <div class="file-preview__container">
+    {% if "image" in entry.type%}
+    <img
+      class="file-preview__img"
+      src="/view/file/{{entry._id}}"
+      alt="Preview"
+    />
+
+    {% elif "video" in entry.type %}
+    <video controls class="file-preview__video">
+      <source src="/view/file/{{entry._id}}" type="{{entry.type}}" />
+
+      <a href="/view/file/{{entry._id}}">Download video</a>
+    </video>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
