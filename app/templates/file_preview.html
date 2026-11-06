@@ -19,7 +19,15 @@
 
       <a href="/view/file/{{entry._id}}">Download video</a>
     </video>
-    {% endif %}
+
+    {% elif "pdf" in entry.type %}
+    <!-- Or <iframe></iframe> tag -->
+    <embed src=/view/file/{{entry._id}} scrolling="auto" width="100%" height="1200px" />
+
+    {% elif "text/plain" in entry.type %} 
+    <embed src="/view/file/{{entry._id}}" scrolling="auto" width="100%" height="1200px" />
+
+    {%endif %}
   </div>
 </div>
 {% endblock %}

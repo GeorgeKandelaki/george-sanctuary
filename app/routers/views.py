@@ -1,8 +1,9 @@
-from fastapi import APIRouter, Request
-from fastapi.responses import HTMLResponse, FileResponse, StreamingResponse, RedirectResponse
+from fastapi import APIRouter, Request, BackgroundTasks
+from fastapi.responses import HTMLResponse, FileResponse, StreamingResponse, Response
 from fastapi.templating import Jinja2Templates
 from pathlib import Path
 from utils.utils import parse_range_header, ranged_chunks
+import io
 
 from classes.fsEntry import FsEntry
 from classes.fileRegistry import FileRegistry, root
@@ -52,16 +53,21 @@ def view_entry(request: Request, _id):
         return templates.TemplateResponse(request=request, name="file_preview.html", context={"entry": entry})
     elif "video" in entry.type:
         return templates.TemplateResponse(request=request, name="file_preview.html", context={"entry": entry})
+    elif "pdf" in entry.type:
+        return templates.TemplateResponse(request=request, name="file_preview.html", context={"entry": entry})
+    elif "text/plain" in entry.type:
+        return templates.TemplateResponse(request=request, name="file_preview.html", context={"entry": entry})
     else:
         return templates.TemplateResponse(request=request, name="error.html", context={"error":{ "name":"Can't render this resource.", "message": "Looks like the resource you are trying to access doesn't have a supported rendering."}})
     
 
 @router.get("/file/{_id}")
-async def get_file(request: Request, _id):   
+async def get_file(request: Request, background_tasks: BackgroundTasks, _id):   
     if not FileRegistry.registry_exists(_id):
             return {"error":{"name": "404: Requested ID not found.", "message": f"ID: {_id} does not exist on this server."}}  
         
     [path, uuid] = FileRegistry.registry_get_path(_id)
+    file_size = Path(path).stat().st_size
     entry = FsEntry(uuid, path, Path(path).name) 
     entry.load_entries()
 
@@ -69,11 +75,9 @@ async def get_file(request: Request, _id):
         return FileResponse(entry.path)
     elif "video" in entry.type:
         range_header = request.headers.get("range")
-        file_size = Path(path).stat().st_size
 
         if range_header is None:
-            headers = {"Accept-Ranges": "bytes",
-                     "Content-Length": str(file_size)}
+            headers = {"Accept-Ranges": "bytes", "Content-Length": str(file_size)}
             
             return StreamingResponse(
             ranged_chunks(path, 0, file_size - 1),
@@ -92,6 +96,12 @@ async def get_file(request: Request, _id):
             status_code=206,
             media_type=entry.type,
             headers=headers)
+    elif "pdf" in entry.type:              
+        headers = {"Content-Disposition": f'inline; filename="{entry.name}"' }
+        
+        return StreamingResponse(ranged_chunks(path, 0, file_size - 1), headers=headers, media_type=entry.type)
+    elif "text/plain" in entry.type:
+        return FileResponse(path=path, media_type=entry.type)
     else:
         return templates.TemplateResponse(request=request, name="error.html", context={"error":{ "name":"Can't render this resource.", "message": "Looks like the resource you are trying to access doesn't have a supported rendering."}})
 
