@@ -2,11 +2,10 @@ from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse, FileResponse, StreamingResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from pathlib import Path
+from utils.utils import parse_range_header, ranged_chunks
 
 from classes.fsEntry import FsEntry
 from classes.fileRegistry import FileRegistry, root
-
-from constants import storage_path
 
 router0 = APIRouter()
 router = APIRouter(prefix="/view", tags=["home"])
@@ -62,10 +61,6 @@ async def get_file(request: Request, _id):
     if not FileRegistry.registry_exists(_id):
             return {"error":{"name": "404: Requested ID not found.", "message": f"ID: {_id} does not exist on this server."}}  
         
-    def iterFile(path):
-        with open(path, "rb") as file_like:
-            yield from file_like 
-
     [path, uuid] = FileRegistry.registry_get_path(_id)
     entry = FsEntry(uuid, path, Path(path).name) 
     entry.load_entries()
@@ -73,7 +68,30 @@ async def get_file(request: Request, _id):
     if "image" in entry.type:
         return FileResponse(entry.path)
     elif "video" in entry.type:
-        return StreamingResponse(iterFile(path), media_type="multipart/x-mixed-replace;boundary=frame")
+        range_header = request.headers.get("range")
+        file_size = Path(path).stat().st_size
+
+        if range_header is None:
+            headers = {"Accept-Ranges": "bytes",
+                     "Content-Length": str(file_size)}
+            
+            return StreamingResponse(
+            ranged_chunks(path, 0, file_size - 1),
+            media_type=entry.type,
+            headers=headers)
+            
+        start, end = parse_range_header(range_header, file_size)
+        headers = {
+            "Content-Range": f"bytes {start}-{end}/{file_size}",
+            "Accept-Ranges": "bytes",
+            "Content-Length": str(end - start + 1),
+        }
+        
+        return StreamingResponse(
+            ranged_chunks(path, start, end), 
+            status_code=206,
+            media_type=entry.type,
+            headers=headers)
     else:
         return templates.TemplateResponse(request=request, name="error.html", context={"error":{ "name":"Can't render this resource.", "message": "Looks like the resource you are trying to access doesn't have a supported rendering."}})
 
