@@ -8,9 +8,9 @@ class FileRegistry:
     registry = {}
     
     @staticmethod
-    def fs_exists(path, relative_path = storage_path):
+    def fs_exists(path, relative_path = storage_path, strict = True):
         try:     
-            p = Path(path).resolve(strict=True)
+            p = Path(path).resolve(strict=strict)
             p.relative_to(Path(relative_path).resolve())                
         except (FileNotFoundError, ValueError): 
             return False
@@ -74,6 +74,7 @@ class FileRegistry:
     
     @staticmethod
     def registry_append_root():
+        FileRegistry.registry = {}
         glob_list = [str(path.resolve()) for path in root.rglob("*")]
         
         for path in glob_list:
@@ -124,5 +125,6 @@ class FileRegistry:
         except ValueError:
             raise ValueError("FileRegistry.registry_delete_from_file() - the requested file is empty or doesn't exist.")
                 
-# FileRegistry.registry_append_root()
+# registry = FileRegistry.registry_append_root()
+# print(registry)
 # FileRegistry.registry_save_into_file()

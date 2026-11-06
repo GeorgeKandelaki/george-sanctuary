@@ -46,7 +46,6 @@ class FsEntry:
         try:
             file_metadata = magic.from_file(self.path, mime=True)
         
-            print(file_metadata)
             return file_metadata
         except IsADirectoryError:
             return "dir"

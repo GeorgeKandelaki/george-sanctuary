@@ -1,3 +1,4 @@
 fastapi[standard]
 magic
 pathlib
+python-multipart

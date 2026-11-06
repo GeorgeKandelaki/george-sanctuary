@@ -20,8 +20,15 @@
       <a href="/view/file/{{entry._id}}">Download video</a>
     </video>
 
+    {% elif "audio" in entry.type %}
+    <figure class="file-preview__audio">
+        <figcaption style="font-size: 24px; font-weight: 600; margin-bottom: 12px">Listen to an AUDIO.</figcaption>
+        <audio controls src="/view/file/{{entry._id}}"></audio>
+        <a href="/view/file/{{entry._id}}">Download Audio</a>
+    </figure>
+
     {% elif "pdf" in entry.type %}
-    <!-- Or <iframe></iframe> tag -->
+    <!-- Or <iframe></iframe> html tag -->
     <embed src=/view/file/{{entry._id}} scrolling="auto" width="100%" height="1200px" />
 
     {% elif "text/plain" in entry.type %} 

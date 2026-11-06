@@ -1,0 +1,24 @@
+{% extends "base.html" %} {% block content %}
+<div class="form-container">
+  <form
+    class="form"
+    method="post"
+    action="/upload/store_data"
+    enctype="multipart/form-data"
+  >
+    <h1 class="form__heading">Upload a file in the storage</h1>
+    <div class="form__row">
+      <label class="form__label">Upload a file</label>
+      <input
+        name="files"
+        type="file"
+        multiple
+        class="form__file-input"
+        style="display: block"
+      />
+    </div>
+
+    <button class="form__button" type="submit">Upload File</button>
+  </form>
+</div>
+{% endblock %}
