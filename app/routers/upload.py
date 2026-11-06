@@ -72,6 +72,6 @@ async def store_data(
         
     if chunked_file["loaded_chunks"] == chunked_file["total_chunks"]:
         FileRegistry.registry_add_path(file_path)
-        FileRegistry.registry_save_into_file()
+        FileRegistry.registry_save_into_file() 
 
     return RedirectResponse(url="/view", status_code=303)
