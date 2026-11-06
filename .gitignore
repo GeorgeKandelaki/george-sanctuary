@@ -4,7 +4,7 @@ registry.json
 __pycache__/
 *.py[codz]
 *$py.class
-static
+# static
 .prettierrc
 constants.py
 .vscode
