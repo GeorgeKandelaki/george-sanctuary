@@ -46,3 +46,8 @@ def ranged_chunks(path, start, end, chunk_size=1024 * 1024):
                 
             remaining -= len(chunk)
             yield chunk
+
+def get_object_values(key):
+    def get_value(obj):
+        return obj[key]
+    return get_value
