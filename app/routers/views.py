@@ -46,7 +46,6 @@ def view_entry(request: Request, _id):
     [path, uuid] = FileRegistry.registry_get_path(_id)
     entry = FsEntry(uuid, path, Path(path).name) 
     entry.load_entries()
-    print(entry.type)
     
     if entry.type == "dir":
         return templates.TemplateResponse(request=request, name="dir_preview.html", context={"dir_obj": entry})

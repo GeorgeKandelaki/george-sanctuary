@@ -126,5 +126,5 @@ class FileRegistry:
             raise ValueError("FileRegistry.registry_delete_from_file() - the requested file is empty or doesn't exist.")
                 
 # registry = FileRegistry.registry_append_root()
-# print(registry)
 # FileRegistry.registry_save_into_file()
+# print(registry)
